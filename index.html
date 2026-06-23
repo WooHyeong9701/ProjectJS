@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="내맘주식" />
+    <title>시가총액</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="screen">
+      <header class="app-header">
+        <button class="back-button" type="button" aria-label="뒤로">
+          <span aria-hidden="true"></span>
+        </button>
+        <h1>시가총액</h1>
+        <p>통합시세 기준</p>
+      </header>
+
+      <nav class="market-tabs" aria-label="시장 선택">
+        <button class="market-tab is-active" type="button" data-market="kospi">코스피</button>
+        <button class="market-tab" type="button" data-market="kosdaq">코스닥</button>
+      </nav>
+
+      <main>
+        <section class="ranking-list" id="rankingList" aria-label="시가총액 종목 목록"></section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <template id="rankingRowTemplate">
+      <article class="ranking-row">
+        <div class="stock-name"></div>
+        <div class="market-value">
+          <strong></strong>
+          <span></span>
+        </div>
+        <div class="change-value">
+          <strong></strong>
+          <span><i aria-hidden="true"></i><b></b></span>
+        </div>
+        <div class="mini-chart" aria-hidden="true">
+          <span class="chart-axis"></span>
+          <span class="chart-bar"></span>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
